@@ -11,8 +11,11 @@ HEADERS = {"x-apisports-key": API_KEY}
 BASE_URL = "https://v3.football.api-sports.io/"
 FILE_NAME = "WC_2026_Betting_Stats.xlsx"
 
-# Use today's date for production, or a specific date for testing
-today_date = datetime.today().strftime('%Y-%m-%d')
+from datetime import datetime, timedelta # Χρειαζόμαστε το timedelta για να κάνουμε αφαίρεση ημερών
+
+# Βρίσκουμε την ημερομηνία μείον 1 ημέρα (χθες)
+yesterday = datetime.today() - timedelta(days=1)
+today_date = yesterday.strftime('%Y-%m-%d')
 
 
 def get_api_data(endpoint, params):
