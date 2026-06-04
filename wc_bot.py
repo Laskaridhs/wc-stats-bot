@@ -12,8 +12,8 @@ BASE_URL = "https://v3.football.api-sports.io/"
 FILE_NAME = "WC_2026_Betting_Stats.xlsx"
 
 # Use today's date for production, or a specific date for testing
-# today_date = datetime.today().strftime('%Y-%m-%d')
-today_date = "2026-06-01" # Test date
+today_date = datetime.today().strftime('%Y-%m-%d')
+
 
 def get_api_data(endpoint, params):
     response = requests.get(BASE_URL + endpoint, headers=HEADERS, params=params)
