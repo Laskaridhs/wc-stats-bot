@@ -221,7 +221,23 @@ with pd.ExcelWriter(FILE_NAME, engine='openpyxl') as writer:
 
 print(f"Το αρχείο {FILE_NAME} ενημερώθηκε επιτυχώς!")
 
+import smtplib
+import os
+from email.message import EmailMessage
 
+msg = EmailMessage()
+msg['Subject'] = 'Στατιστικά Μουντιάλ'
+msg['From'] = os.environ['EMAIL_USER']
+msg['To'] = os.environ['EMAIL_RECEIVER']
+msg.set_content('Το σημερινό αρχείο στατιστικών.')
+
+# Άλλαξε το 'stats.xlsx' με το όνομα του δικού σου αρχείου
+with open('stats.xlsx', 'rb') as f:
+    msg.add_attachment(f.read(), maintype='application', subtype='octet-stream', filename='stats.xlsx')
+
+with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+    smtp.login(os.environ['EMAIL_USER'], os.environ['EMAIL_PASS'])
+    smtp.send_message(msg)
 # In[ ]:
 
 
