@@ -12,7 +12,7 @@ from openpyxl.styles import PatternFill, Font, Alignment
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.utils import get_column_letter
 
-API_KEY = "c3162ac4335a4b3ebf7b4a0fce43bf3d" 
+API_KEY = "cos.getenv("FOOTBALL_API_KEY", "YOUR_API_KEY")" 
 HEADERS = {"X-Auth-Token": API_KEY}
 BASE_URL = "http://api.football-data.org/v4/"
 FILE_NAME = "World Cup 2026 Stats.xlsx"
