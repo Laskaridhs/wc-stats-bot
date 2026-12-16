@@ -1,9 +1,3 @@
-#!/usr/bin/env python
-# coding: utf-8
-
-# In[2]:
-
-
 import os
 import requests
 import pandas as pd
@@ -12,7 +6,10 @@ from openpyxl.styles import PatternFill, Font, Alignment
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.utils import get_column_letter
 
-API_KEY = "cos.getenv("FOOTBALL_API_KEY", "YOUR_API_KEY")" 
+API_KEY = os.getenv("FOOTBALL_API_KEY")
+if not API_KEY:
+    raise ValueError("Please set the FOOTBALL_API_KEY environment variable before running the script.")
+
 HEADERS = {"X-Auth-Token": API_KEY}
 BASE_URL = "http://api.football-data.org/v4/"
 FILE_NAME = "World Cup 2026 Stats.xlsx"
@@ -220,26 +217,3 @@ with pd.ExcelWriter(FILE_NAME, engine='openpyxl') as writer:
                 ws.column_dimensions[col_letter].width = max((len(str(c.value)) for c in col if c.value), default=0) + 4
 
 print(f"Το αρχείο {FILE_NAME} ενημερώθηκε επιτυχώς!")
-
-import smtplib
-import os
-from email.message import EmailMessage
-
-msg = EmailMessage()
-msg['Subject'] = 'Στατιστικά Μουντιάλ'
-msg['From'] = os.environ['EMAIL_USER']
-msg['To'] = os.environ['EMAIL_RECEIVER']
-msg.set_content('Το σημερινό αρχείο στατιστικών.')
-
-# Άλλαξε το 'stats.xlsx' με το όνομα του δικού σου αρχείου
-with open('stats.xlsx', 'rb') as f:
-    msg.add_attachment(f.read(), maintype='application', subtype='octet-stream', filename='stats.xlsx')
-
-with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
-    smtp.login(os.environ['EMAIL_USER'], os.environ['EMAIL_PASS'])
-    smtp.send_message(msg)
-# In[ ]:
-
-
-
-
